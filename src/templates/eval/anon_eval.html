@@ -1,0 +1,34 @@
+<p class="card-text">
+    Providing this data you can be deanonymized up to <b>{{ format(anon_eval.anonymity_set()) }}</b> Persons.
+</p>
+<div class="row">
+    <div class="col-xl-6">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">{{ format(anon_eval.country_set) }} People live in
+                {{anon_eval.anon_form.country}}</li>
+            {% if anon_eval.district is not none %}
+            <li class="list-group-item">{{ format(anon_eval.district_set) }} of them in
+                {{anon_eval.district.name}}</li>
+            {% if anon_eval.sex_set != -1 %}
+            <li class="list-group-item">{{ format(anon_eval.sex_set) }} are {{anon_eval.anon_form.sex}}</li>
+            {% endif %}
+        </ul>
+    </div>
+    <div class="col-xl-6">
+        <ul class="list-group list-group-flush">
+            {% if anon_eval.age_set != -1 %}
+            <li class="list-group-item">{{ format(anon_eval.age_set) }} are in the {{anon_eval.anon_form.age_label()}}
+                years bucket</li>
+            {% endif %}
+            {% endif %}
+            {% if anon_eval.height_set != -1 %}
+            <li class="list-group-item">{{ format(anon_eval.height_set) }} of them are
+                {{anon_eval.anon_form.height_label()}} {{anon_eval.country.height_unit}} high</li>
+            {% endif %}
+            {% if anon_eval.weight_set != -1 %}
+            <li class="list-group-item">{{ format(anon_eval.weight_set) }} of them weight
+                {{anon_eval.anon_form.weight_label()}} {{anon_eval.country.weight_unit}}</li>
+            {% endif %}
+        </ul>
+    </div>
+</div>

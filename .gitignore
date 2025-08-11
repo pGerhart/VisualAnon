@@ -1,0 +1,14 @@
+/.idea
+/__pycache__
+/bin
+/lib
+pyvenv.cfg
+sec_config.py
+
+src/__pycache__/__init__.cpython-312.pyc
+src/__pycache__/app.cpython-312.pyc
+/src/models/__pycache__
+/src/responses/__pycache__
+
+/src/routes/__pycache__
+src/static/img/.DS_Store

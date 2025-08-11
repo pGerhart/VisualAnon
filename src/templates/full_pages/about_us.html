@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container pb-3">
+  <div class="row justify-content-center">
+    <div class="col-xl-3 pt-3">
+      <div class="card h-100">
+        <div class="embed-responsive embed-responsive-4by3">
+          <img class="card-img-top embed-responsive-item"
+            src="{{ url_for('static', filename='img/DominiqueSchroeder.jpg') }}" alt="Dominique Schroeder">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Dominique Schroeder</h5>
+          <p class="card-text">
+            Dominique Schröder is the head of the Privacy Enhancing Technologies Group (E192-08) at the Computer Science
+            Department of Technical University Wien.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 pt-3">
+      <div class="card h-100">
+        <div class="embed-responsive embed-responsive-4by3">
+          <img class="card-img-top embed-responsive-item"
+            src="{{ url_for('static', filename='img/PascalBerrang.jpg') }}" alt="Pascal Berrang">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Pascal Berrang</h5>
+          <p class="card-text">
+            Pascal Berrang is Lecturer (Assistant Professor) in Computer Science –
+            Computer Security at the University of Birmingham, UK.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 pt-3">
+      <div class="card h-100">
+        <div class="embed-responsive embed-responsive-4by3">
+          <img class="card-img-top embed-responsive-item" src="{{ url_for('static', filename='img/PaulGerhart.avif') }}"
+            alt="Paul Gerhart">
+        </div>
+        <div class="card-body">
+
+          <h5 class="card-title">Paul Gerhart</h5>
+          <p class="card-text">
+            Paul Gerhart is a doctoral student at the Privacy Enhancing Technologies Group (E192-08) at the Computer
+            Science
+            Department of Technical University Wien.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row  vh-100">
+  </div>
+
+</div>
+{% endblock %}

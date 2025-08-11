@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <title>VisualAnon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="utf-8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-select.min.css') }}">
+  <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/static/img/favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon.ico" type="image/png" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            {% if active_page == 'index' %}
+            <a class="nav-link active" href="/">Why anonymity matters</a>
+            {% else %}
+            <a class="nav-link" href="/">Why anonymity matters</a>
+            {% endif %}
+          </li>
+          <li class="nav-item">
+            {% if active_page == 'visualAnon' %}
+            <a class="nav-link active" href="/visualAnon">VisualAnon</a>
+            {% else %}
+            <a class="nav-link " href="/visualAnon">VisualAnon</a>
+            {% endif %}
+          </li>
+          <li class="nav-item">
+            {% if active_page == 'dataset' %}
+            <a class="nav-link active" href="/dataset">The dataset</a>
+            {% else %}
+            <a class="nav-link" href="/dataset">The dataset</a>
+            {% endif %}
+          </li>
+          <li class="nav-item">
+            {% if active_page == 'about_us' %}
+            <a class="nav-link active" href="/about_us">About us</a>
+            {% else %}
+            <a class="nav-link" href="/about_us">About us</a>
+            {% endif %}
+          </li>
+        </ul>
+      </div>
+      <a class="navbar-brand" href="https://www.birmingham.ac.uk">
+        <img src="{{ url_for('static', filename='img/birmingham_logo.png') }}" height="30"
+          class="d-inline-block align-top" alt="" loading="lazy">
+      </a>
+      <a class="navbar-brand" href="https://www.tuwien.at">
+        <img src="{{ url_for('static', filename='img/tu_logo.png') }}" height="30" class="d-inline-block align-top"
+          alt="" loading="lazy">
+      </a>
+    </nav>
+  </header>
+  {% block content %}{% endblock content %}
+  <nav class="navbar bottom-sticky navbar-light bg-light">
+    <div class="btn-group mx-auto">
+      {% if active_page == 'imprint' %}
+      <a class="nav-link text-body " href="/imprint">Imprint</a>
+      {% else %}
+      <a class="nav-link text-secondary" href="/imprint">Imprint</a>
+      {% endif %}
+
+      {% if active_page == 'accessibility' %}
+      <a class="nav-link text-body" href="/accessibility">Accessibility</a>
+      {% else %}
+      <a class="nav-link text-secondary" href="/accessibility">Accessibility</a>
+      {% endif %}
+
+      {% if active_page == 'privacy' %}
+      <a class="nav-link text-body" href="/privacy">Privacy</a>
+      {% else %}
+      <a class="nav-link text-secondary" href="/privacy">Privacy</a>
+      {% endif %}
+    </div>
+  </nav>
+  <script type="text/javascript" src="{{ url_for('static', filename='js/jquery-3.5.1.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='js/popper.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='js/bootstrap-select.min.js') }}"></script>
+
+  {% block custom_js %}{% endblock custom_js %}
+
+</body>
+
+</html>

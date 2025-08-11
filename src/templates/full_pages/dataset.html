@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container pt-3 pb-3">
+  <div class="row justify-content-center pt-3">
+    <div class="col-xl-12">
+      <div class="card w-100">
+        <div class="card-body">
+          <h4 class="text-center">Our dataset</h4>
+          <p class="card-text">
+            Currently we can calculate anonymity sets for {{ format(available_population) }} people. <br>
+            With an estimate of {{ format(world_population )}} people on earth we therefore cover {{ cover_percentage }}% of the world population.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-center pt-3">
+    <div class="col-xl-12">
+      <div class="card w-100">
+        <div class="card-body">
+          <canvas id="worldcardCS" class="w-100"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-center pt-3">
+    <div class="col-xl-12">
+      <div class="card w-100">
+        <div class="card-body">
+          <h4 class="text-center">Submit data</h4>
+          <p class="card-text">
+            In order to run our service for a country, we need census data that gives insights into the population
+            count by postcode separated by age groups and sex. Moreover, we are interested in the distribution of
+            height
+            and weight by age group and sex.
+          </p>
+          <p class="card-text">
+            If you can provide this data with from official and public source, we would be glad to take it.
+            So please send us an email to  <a href="mailto:submit@visualanon.de">submit@visualanon.de</a> and we will happily insert the data in our database.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block custom_js%}
+<script type="text/javascript" src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+<script type="text/javascript" src="{{ url_for('static', filename='js/chartjs_geo.min.js') }}"></script>
+<script type="text/javascript" src="{{ url_for('static', filename='js/submit_data_charts.js') }}"></script>
+{% endblock %}
